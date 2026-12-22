@@ -17,6 +17,7 @@ python -m http.server 8000
 - `index.html`: トップページと公開プロフィール
 - `assets/style.css`: レイアウト、配色、レスポンシブ対応
 - `assets/main.js`: テーマ切り替え、スクロール連動効果
+- `assets/images/<作品名>/` に作品ごとの画像を配置（小文字の英数字とハイフンで命名）
 - `.nojekyll`: GitHub Pages の静的配信
 
 ## 公開
