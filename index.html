@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="not-bura — ゲームクライアントエンジニアのポートフォリオ。共通モジュール、システム設計、開発支援ツール。">
+  <meta name="color-scheme" content="dark light">
+  <title>not-bura — Engineering Portfolio</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="not-bura — トップ">not<span>-</span>bura<span>.</span></a>
+      <nav aria-label="主要ナビゲーション">
+        <a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#research">Research</a>
+      </nav>
+      <div class="header-actions"><button class="theme-button" type="button" aria-label="ライトテーマに切り替える" title="テーマ切り替え"><span aria-hidden="true">◐</span></button><a class="github" href="https://github.com/not-bura" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </header>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-body">
+          <p class="eyebrow"><span class="marker"></span> GAME CLIENT ENGINEER</p>
+          <h1 id="hero-title">Engineering<br>for <em>creativity.</em></h1>
+          <div class="hero-bottom">
+            <p>技術を、次の開発につなげる。</p>
+            <p>システム設計・共通モジュール・開発支援を通じ、<br class="desktop-break">より良いエンターテインメントを生み出す開発基盤を追求しています。</p>
+          </div>
+        </div>
+        <div class="hero-aside" aria-hidden="true">
+          <div class="graphic">
+            <div class="axis horizontal"></div><div class="axis vertical"></div>
+            <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div>
+            <div class="node node-a"></div><div class="node node-b"></div><div class="node node-c"></div><div class="node node-d"></div>
+            <div class="graphic-core">N<span>B</span></div>
+          </div>
+          <p class="vertical-label">ENGINEERING PORTFOLIO</p>
+        </div>
+      </section>
+      <section class="section" id="expertise" aria-labelledby="expertise-title">
+        <div class="section-head"><h2 id="expertise-title">Expertise</h2><span>得意とする技術領域</span></div>
+        <div class="split">
+          <article class="skill-card scroll-panel">
+            <div class="skill-visual modules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <h3>System<br>Architecture<span>.</span></h3>
+            <h4>共通モジュール・ライブラリ開発</h4>
+            <p>再利用可能な技術のアイデア、設計、実装。責務の分離やAPI設計、拡張性、保守性を考慮し、特定のプロジェクトに依存しない技術資産の構築を目指します。</p>
+            <ul class="tags"><li>C#</li><li>Unity</li><li>API Design</li></ul>
+          </article>
+          <article class="skill-card scroll-panel">
+            <div class="skill-visual workflow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <h3>Developer<br>Tooling<span>.</span></h3>
+            <h4>開発支援・作業効率化ツール</h4>
+            <p>開発工程における課題を見つけ、ツールやワークフローの改善によって解消することを重視します。開発者が本質的な品質向上に注力できる環境を追求しています。</p>
+            <ul class="tags"><li>Editor Tools</li><li>Debugging</li><li>Workflow</li></ul>
+          </article>
+        </div>
+      </section>
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section-head"><h2 id="experience-title">Experience</h2><span>開発経験</span></div>
+        <div class="experience-list">
+          <!-- CAREER_CONTENT -->
+          <article class="experience-row"><div class="experience-type">SYSTEMS</div><div><h3>ゲームクライアント開発</h3><p>セーブ・ロード、サウンドシステム、アプリケーション実行フローなどのシステム基盤全般と、開発・検証を支援するデバッグ機能の実装。</p></div><span class="experience-detail">Unity / C#</span></article>
+          <article class="experience-row"><div class="experience-type">NETWORKING</div><div><h3>オンラインアプリケーション開発</h3><p>サーバーサイドと連携し、MagicOnion・gRPCを利用した座標・アニメーション同期、チャット、イベント同期などのリアルタイム通信機能を実装。REST APIを利用するアプリケーション開発も経験。</p></div><span class="experience-detail">MagicOnion / gRPC / REST</span></article>
+          <!-- /CAREER_CONTENT -->
+        </div>
+      </section>
+      <section class="section" id="research" aria-labelledby="research-title">
+        <div class="section-head"><h2 id="research-title">Research</h2><span>個人開発・技術検証テーマ</span></div>
+        <p class="section-intro">関心を持って取り組んでいる設計・技術検証のテーマです。公開可能な成果や技術記事は随時追加します。</p>
+        <div class="research-grid">
+          <article class="research-card scroll-panel"><span class="topic-type">Native / I/O</span><div class="research-visual io" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Native File I/O</h3><p>UnityからOSのファイルI/Oを扱うためのネイティブ連携と非同期処理の検討。</p><ul class="tags"><li>C++</li><li>WinAPI</li><li>Interop</li></ul></article>
+          <article class="research-card scroll-panel"><span class="topic-type">Runtime / VM</span><div class="research-visual vm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Virtual Runtime</h3><p>バイトコードの命令形式、型設計、分岐・実行処理を持つ独自実行基盤の設計。</p><ul class="tags"><li>C#</li><li>Bytecode</li><li>VM</li></ul></article>
+          <article class="research-card scroll-panel"><span class="topic-type">Graphics / UI</span><div class="research-visual render" aria-hidden="true"><i></i><i></i><i></i></div><h3>Rendering & UI</h3><p>Vulkanを使った描画基盤と、描画APIに依存しないUI記述・描画コマンドの設計。</p><ul class="tags"><li>C++</li><li>Vulkan</li><li>UI</li></ul></article>
+        </div>
+      </section>
+      <section class="philosophy" aria-labelledby="philosophy-title">
+        <div><p class="eyebrow">ENGINEERING PHILOSOPHY</p><h2 id="philosophy-title">Design.<br>Implement.<br><em>Reuse.</em></h2></div>
+        <div class="philosophy-body"><h3>技術資産を、ユーザー価値へ。</h3><p>開発を通じて得た知見を蓄積し、次のプロジェクトへ還元する。共通基盤や開発支援の価値は、作業の効率化だけでなく、エンターテインメントそのものの品質と可能性を高めることにあると考えています。</p></div>
+      </section>
+    </main>
+    <footer><span>© <span id="year">2026</span> not-bura</span><a href="https://github.com/not-bura" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+  </div>
+</body>
+</html>
