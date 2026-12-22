@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="not-bura — ゲームクライアントエンジニアのポートフォリオ。共通モジュール、システム設計、開発支援ツール。">
+  <meta name="description" content="not-buraのゲームクライアント開発、個人制作物、技術検証のポートフォリオ。">
   <meta name="color-scheme" content="dark light">
-  <title>not-bura — Engineering Portfolio</title>
+  <title>not-bura | Portfolio</title>
   <link rel="stylesheet" href="./assets/style.css">
   <script src="./assets/main.js" defer></script>
 </head>
@@ -15,70 +15,70 @@
     <header class="masthead">
       <a class="brand" href="#top" aria-label="not-bura — トップ">not<span>-</span>bura<span>.</span></a>
       <nav aria-label="主要ナビゲーション">
-        <a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#research">Research</a>
+        <a href="#works">Works</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
       </nav>
-      <div class="header-actions"><button class="theme-button" type="button" aria-label="ライトテーマに切り替える" title="テーマ切り替え"><span aria-hidden="true">◐</span></button><a class="github" href="https://github.com/not-bura" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      <div class="header-actions">
+        <button class="theme-button" type="button" aria-label="ライトテーマに切り替える" title="テーマ切り替え"><span aria-hidden="true">◐</span></button>
+        <a href="https://github.com/not-bura" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
     </header>
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-body">
-          <p class="eyebrow"><span class="marker"></span> GAME CLIENT ENGINEER</p>
-          <h1 id="hero-title">Engineering<br>for <em>creativity.</em></h1>
-          <div class="hero-bottom">
-            <p>技術を、次の開発につなげる。</p>
-            <p>システム設計・共通モジュール・開発支援を通じ、<br class="desktop-break">より良いエンターテインメントを生み出す開発基盤を追求しています。</p>
-          </div>
+      <section class="profile" id="top" aria-labelledby="profile-title">
+        <div>
+          <h1 id="profile-title">Portfolio<span>.</span></h1>
+          <p class="profile-role">not-bura / Game Client Engineer</p>
         </div>
-        <div class="hero-aside" aria-hidden="true">
-          <div class="graphic">
-            <div class="axis horizontal"></div><div class="axis vertical"></div>
-            <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div>
-            <div class="node node-a"></div><div class="node node-b"></div><div class="node node-c"></div><div class="node node-d"></div>
-            <div class="graphic-core">N<span>B</span></div>
-          </div>
-          <p class="vertical-label">ENGINEERING PORTFOLIO</p>
-        </div>
+        <p class="profile-summary">Unity・C#を中心としたゲームクライアント開発、共通モジュール・ライブラリの設計実装、開発支援ツールの開発に携わっています。</p>
       </section>
-      <section class="section" id="expertise" aria-labelledby="expertise-title">
-        <div class="section-head"><h2 id="expertise-title">Expertise</h2><span>得意とする技術領域</span></div>
-        <div class="split">
-          <article class="skill-card scroll-panel">
-            <div class="skill-visual modules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <h3>System<br>Architecture<span>.</span></h3>
-            <h4>共通モジュール・ライブラリ開発</h4>
-            <p>再利用可能な技術のアイデア、設計、実装。責務の分離やAPI設計、拡張性、保守性を考慮し、特定のプロジェクトに依存しない技術資産の構築を目指します。</p>
-            <ul class="tags"><li>C#</li><li>Unity</li><li>API Design</li></ul>
-          </article>
-          <article class="skill-card scroll-panel">
-            <div class="skill-visual workflow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <h3>Developer<br>Tooling<span>.</span></h3>
-            <h4>開発支援・作業効率化ツール</h4>
-            <p>開発工程における課題を見つけ、ツールやワークフローの改善によって解消することを重視します。開発者が本質的な品質向上に注力できる環境を追求しています。</p>
-            <ul class="tags"><li>Editor Tools</li><li>Debugging</li><li>Workflow</li></ul>
+
+      <section class="section" id="works" aria-labelledby="works-title">
+        <div class="section-head"><h2 id="works-title">Works</h2><span>個人制作物</span></div>
+        <div class="works-grid single-work">
+          <article class="work-card scroll-panel">
+            <div class="work-header"><span class="category">ライブラリ / Native Plugin</span><span class="status">試作・検証</span></div>
+            <h3>Unity向け Native File I/O</h3>
+            <p>UnityからOSのファイル操作APIを利用するネイティブプラグインの試作。</p>
+            <dl class="work-details">
+              <dt>担当</dt><dd>API設計・実装・計測</dd>
+              <dt>内容</dt><dd>ファイルのOpen / Read / Write / Close、C#とC++間のネイティブ連携、マネージドI/Oとの性能比較</dd>
+            </dl>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>C++</li><li>WinAPI</li></ul>
           </article>
         </div>
+        <h3 class="subheading">設計・技術検証</h3>
+        <div class="compact-list">
+          <article class="compact-row"><div><h4>Virtual Runtime</h4><p>Unity向け独自VMの命令セット、バイナリフォーマット、実行モデルの設計。</p></div><ul class="tags"><li>C#</li><li>VM</li></ul></article>
+          <article class="compact-row"><div><h4>Rendering &amp; UI</h4><p>Vulkan等の描画APIを想定したUI記述言語と2D描画基盤の設計。</p></div><ul class="tags"><li>C++</li><li>Vulkan</li></ul></article>
+        </div>
       </section>
+
       <section class="section" id="experience" aria-labelledby="experience-title">
-        <div class="section-head"><h2 id="experience-title">Experience</h2><span>開発経験</span></div>
+        <div class="section-head"><h2 id="experience-title">Experience</h2><span>業務開発経験</span></div>
         <div class="experience-list">
-          <!-- CAREER_CONTENT -->
-          <article class="experience-row"><div class="experience-type">SYSTEMS</div><div><h3>ゲームクライアント開発</h3><p>セーブ・ロード、サウンドシステム、アプリケーション実行フローなどのシステム基盤全般と、開発・検証を支援するデバッグ機能の実装。</p></div><span class="experience-detail">Unity / C#</span></article>
-          <article class="experience-row"><div class="experience-type">NETWORKING</div><div><h3>オンラインアプリケーション開発</h3><p>サーバーサイドと連携し、MagicOnion・gRPCを利用した座標・アニメーション同期、チャット、イベント同期などのリアルタイム通信機能を実装。REST APIを利用するアプリケーション開発も経験。</p></div><span class="experience-detail">MagicOnion / gRPC / REST</span></article>
-          <!-- /CAREER_CONTENT -->
+          <article class="experience-row">
+            <span class="experience-type">SYSTEMS</span>
+            <div><h3>ゲームクライアント開発</h3><ul class="detail-list"><li>セーブ・ロード機能</li><li>サウンドシステム</li><li>アプリケーション実行フロー</li><li>デバッグ・開発支援機能</li></ul></div>
+            <ul class="tags"><li>Unity</li><li>C#</li></ul>
+          </article>
+          <article class="experience-row">
+            <span class="experience-type">NETWORKING</span>
+            <div><h3>オンラインアプリケーション開発</h3><ul class="detail-list"><li>座標・アニメーションのリアルタイム同期</li><li>チャット・イベント同期</li><li>REST APIを利用したクライアント実装</li><li>サーバーサイドとの連携</li></ul></div>
+            <ul class="tags"><li>MagicOnion</li><li>gRPC</li><li>REST API</li></ul>
+          </article>
         </div>
+        <p class="footnote">業務上の守秘義務に配慮し、プロジェクト名や詳細仕様は掲載していません。</p>
       </section>
-      <section class="section" id="research" aria-labelledby="research-title">
-        <div class="section-head"><h2 id="research-title">Research</h2><span>個人開発・技術検証テーマ</span></div>
-        <p class="section-intro">関心を持って取り組んでいる設計・技術検証のテーマです。公開可能な成果や技術記事は随時追加します。</p>
-        <div class="research-grid">
-          <article class="research-card scroll-panel"><span class="topic-type">Native / I/O</span><div class="research-visual io" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Native File I/O</h3><p>UnityからOSのファイルI/Oを扱うためのネイティブ連携と非同期処理の検討。</p><ul class="tags"><li>C++</li><li>WinAPI</li><li>Interop</li></ul></article>
-          <article class="research-card scroll-panel"><span class="topic-type">Runtime / VM</span><div class="research-visual vm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Virtual Runtime</h3><p>バイトコードの命令形式、型設計、分岐・実行処理を持つ独自実行基盤の設計。</p><ul class="tags"><li>C#</li><li>Bytecode</li><li>VM</li></ul></article>
-          <article class="research-card scroll-panel"><span class="topic-type">Graphics / UI</span><div class="research-visual render" aria-hidden="true"><i></i><i></i><i></i></div><h3>Rendering & UI</h3><p>Vulkanを使った描画基盤と、描画APIに依存しないUI記述・描画コマンドの設計。</p><ul class="tags"><li>C++</li><li>Vulkan</li><li>UI</li></ul></article>
-        </div>
-      </section>
-      <section class="philosophy" aria-labelledby="philosophy-title">
-        <div><p class="eyebrow">ENGINEERING PHILOSOPHY</p><h2 id="philosophy-title">Design.<br>Implement.<br><em>Reuse.</em></h2></div>
-        <div class="philosophy-body"><h3>技術資産を、ユーザー価値へ。</h3><p>開発を通じて得た知見を蓄積し、次のプロジェクトへ還元する。共通基盤や開発支援の価値は、作業の効率化だけでなく、エンターテインメントそのものの品質と可能性を高めることにあると考えています。</p></div>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="section-head"><h2 id="skills-title">Skills</h2><span>技術領域</span></div>
+        <dl class="skills-list">
+          <div><dt>得意分野</dt><dd>共通モジュール・ライブラリの設計実装、開発支援ツール、作業効率化</dd></div>
+          <div><dt>開発環境・言語</dt><dd>Unity / C# / C++ / Visual Studio</dd></div>
+          <div><dt>通信・システム</dt><dd>MagicOnion / gRPC / REST API / WinAPI</dd></div>
+          <div><dt>技術検証</dt><dd>ネイティブ連携 / 独自VM / Vulkan / UI基盤</dd></div>
+        </dl>
       </section>
     </main>
     <footer><span>© <span id="year">2026</span> not-bura</span><a href="https://github.com/not-bura" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
