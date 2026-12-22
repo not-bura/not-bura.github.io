@@ -6,7 +6,7 @@
   <meta name="description" content="not-buraのゲームクライアント開発、個人制作物、技術検証のポートフォリオ。">
   <meta name="color-scheme" content="dark light">
   <title>not-bura | Portfolio</title>
-  <link rel="stylesheet" href="./assets/style.css?v=2">
+  <link rel="stylesheet" href="./assets/style.css?v=4">
   <script src="./assets/main.js" defer></script>
 </head>
 <body>
@@ -34,40 +34,144 @@
 
       <section class="section" id="works" aria-labelledby="works-title">
         <div class="section-head"><h2 id="works-title">Works</h2><span>個人制作物</span></div>
-        <div class="works-grid single-work">
-          <article class="work-card scroll-panel">
-            <div class="work-header"><span class="category">ライブラリ / Native Plugin</span><span class="status">試作・検証</span></div>
-            <h3>Unity向け Native File I/O</h3>
-            <p>UnityからOSのファイル操作APIを利用するネイティブプラグインの試作。</p>
-            <dl class="work-details">
-              <dt>担当</dt><dd>API設計・実装・計測</dd>
-              <dt>内容</dt><dd>ファイルのOpen / Read / Write / Close、C#とC++間のネイティブ連携、マネージドI/Oとの性能比較</dd>
-            </dl>
-            <ul class="tags"><li>Unity</li><li>C#</li><li>C++</li><li>WinAPI</li></ul>
+        <article class="engine">
+          <div class="work-header">
+            <h3><a href="https://github.com/not-bura/FlintEngine/tree/develop" target="_blank" rel="noopener noreferrer">FlintEngine ↗</a></h3>
+            <span class="status status-live">開発中</span>
+          </div>
+          <p>
+            <span>C++で2D・3Dゲームエンジンを開発中。</span>
+            <span>描画処理に加え、ゲームの動作を記述する言語や、編集からビルドまでを支えるツールを制作しています。</span>
+            <span>直近ではCodexによる実装を用いて開発しています。</span>
+          </p>
+          <h4>Rendering Preview</h4>
+          <div class="previews">
+            <figure><a href="./assets/shapes-pbr.png"><img src="./assets/shapes-pbr.png" width="600" height="600" alt="物理ベースレンダリング（PBR）の描画結果を拡大"></a><figcaption>物理ベースレンダリング（PBR）</figcaption></figure>
+            <figure><a href="./assets/shapes-toon.png"><img src="./assets/shapes-toon.png" width="600" height="600" alt="トゥーンシェーディングの描画結果を拡大"></a><figcaption>トゥーンシェーディング</figcaption></figure>
+            <figure><a href="./assets/cornell.png"><img src="./assets/cornell.png" width="600" height="600" alt="コーネルボックス（2048 spp）の描画結果を拡大"></a><figcaption>コーネルボックス（2048 spp）</figcaption></figure>
+          </div>
+          <div class="engine-info">
+            <div>
+              <h4>独自のファイル形式</h4>
+              <dl>
+                <dt>.fscript</dt><dd>ゲームの動作や描画パラメーターを記述</dd>
+                <dt>.fshader</dt><dd>共通のシェーダー記述を各描画API向けに変換</dd>
+                <dt>.fview / .fstyle</dt><dd>UIの構造と見た目を別々に定義</dd>
+              </dl>
+            </div>
+            <div>
+              <h4>EditorとCLIを分ける設計</h4>
+              <p>画面上での編集とビルドを担うEditorと、検証を自動化するCLIを別々の実行ファイルに分けています。CLI単体ならVulkan SDKがない環境でもビルドでき、UIの定義を検証できます。</p>
+            </div>
+          </div>
+        </article>
+        <h3 class="package-title">NotUnityPackage</h3>
+        <div class="packages">
+          <article>
+            <div class="work-header">
+              <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path d="M9 6v26h10M9 17h10M23 17h14M23 32h14"/><circle cx="9" cy="6" r="3"/></svg>
+              <span class="category">Unity / Hierarchy</span>
+            </div>
+            <h4><a href="https://github.com/not-bura/NotUnityPackage/tree/feature/Packages/NotHierarchy" target="_blank" rel="noopener noreferrer">NotHierarchy ↗</a></h4>
+            <strong>コンポーネントを一覧で確認</strong>
+            <p>各オブジェクトの行にコンポーネントのアイコンを表示。ウィンドウの幅に合わせて表示を切り替えます。</p>
           </article>
-        </div>
-        <h3 class="subheading">設計・技術検証</h3>
-        <div class="compact-list">
-          <article class="compact-row"><div><h4>Virtual Runtime</h4><p>Unity向け独自VMの命令セット、バイナリフォーマット、実行モデルの設計。</p></div><ul class="tags"><li>C#</li><li>VM</li></ul></article>
-          <article class="compact-row"><div><h4>Rendering &amp; UI</h4><p>Vulkan等の描画APIを想定したUI記述言語と2D描画基盤の設計。</p></div><ul class="tags"><li>C++</li><li>Vulkan</li></ul></article>
+          <article>
+            <div class="work-header">
+              <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="7" ry="16"/><ellipse cx="20" cy="20" rx="16" ry="6"/></svg>
+              <span class="category">Unity / Scene</span>
+            </div>
+            <h4><a href="https://github.com/not-bura/NotUnityPackage/tree/feature/Packages/NotGizmos" target="_blank" rel="noopener noreferrer">NotGizmos ↗</a></h4>
+            <strong>判定範囲や方向を可視化</strong>
+            <p>Inspectorで球や線、メッシュを設定し、シーン上に描画。オブジェクトの位置と範囲を見比べられます。</p>
+          </article>
+          <article>
+            <div class="work-header">
+              <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="3" y="5" width="34" height="30" rx="3"/><path d="M3 14h34M8 10h4M17 19l9 5-9 5z"/></svg>
+              <span class="category">Unity / Inspector</span>
+            </div>
+            <h4><a href="https://github.com/not-bura/NotUnityPackage/tree/feature/Packages/HeaderFunction" target="_blank" rel="noopener noreferrer">HeaderFunction ↗</a></h4>
+            <strong>メソッドをその場で実行</strong>
+            <p>コンポーネントのヘッダーからメソッドを呼び出せます。引数が必要な場合は専用ウィンドウで値を指定できます。</p>
+          </article>
         </div>
       </section>
 
       <section class="section" id="experience" aria-labelledby="experience-title">
-        <div class="section-head"><h2 id="experience-title">Experience</h2><span>業務開発経験</span></div>
+        <div class="section-head"><h2 id="experience-title">Experience</h2><span>開発経験</span></div>
+        <h3 class="experience-group">業務開発経験</h3>
         <div class="experience-list">
           <article class="experience-row">
-            <span class="experience-type">SYSTEMS</span>
-            <div><h3>ゲームクライアント開発</h3><ul class="detail-list"><li>セーブ・ロード機能</li><li>サウンドシステム</li><li>アプリケーション実行フロー</li><li>デバッグ・開発支援機能</li></ul></div>
-            <ul class="tags"><li>Unity</li><li>C#</li></ul>
+            <span class="experience-type">GAMES</span>
+            <div>
+              <h4>パズルゲーム開発</h4>
+              <p>バグ修正と一部のゲーム内演出の制作を担当。</p>
+              <ul class="detail-list">
+                <li><a href="https://x.com/HSE_Puzzle_PR" target="_blank" rel="noopener noreferrer">HIGHSPEED Étoile パズルレーシング！ ↗</a></li>
+                <li><a href="https://x.com/roshiderepuzzle" target="_blank" rel="noopener noreferrer">時々ボソッとロシア語でデレる隣のアーリャさんパズルパーティ！ ↗</a></li>
+                <li><a href="https://x.com/hyakkano_puzzle" target="_blank" rel="noopener noreferrer">君のことが大大大大大好きな100人の彼女 ビビーン!!とパズル ↗</a></li>
+              </ul>
+            </div>
           </article>
           <article class="experience-row">
-            <span class="experience-type">NETWORKING</span>
-            <div><h3>オンラインアプリケーション開発</h3><ul class="detail-list"><li>座標・アニメーションのリアルタイム同期</li><li>チャット・イベント同期</li><li>REST APIを利用したクライアント実装</li><li>サーバーサイドとの連携</li></ul></div>
-            <ul class="tags"><li>MagicOnion</li><li>gRPC</li><li>REST API</li></ul>
+            <span class="experience-type">METAVERSE</span>
+            <div>
+              <h4><a href="https://www.cocoro.ogix.jp/" target="_blank" rel="noopener noreferrer">COCORO ↗</a></h4>
+              <p>メタバース「COCORO」のクライアントアプリの実装全般を担当。</p>
+            </div>
+          </article>
+          <article class="experience-row">
+            <span class="experience-type">GAMES</span>
+            <div>
+              <h4>未公開の開発案件</h4>
+              <p>クライアントアプリの各種システムの開発を担当。</p>
+            </div>
           </article>
         </div>
-        <p class="footnote">業務上の守秘義務に配慮し、プロジェクト名や詳細仕様は掲載していません。</p>
+        <h3 class="experience-group">学生時代の制作</h3>
+        <div class="experience-list">
+          <article class="experience-row">
+            <span class="experience-type">チーム制作<br>制作期間 2〜3か月</span>
+            <div>
+              <h4><a href="https://unity3d.jp/education/echo-escape/" target="_blank" rel="noopener noreferrer">ECHO ESCAPE ↗</a></h4>
+              <p>アイテムの取得処理などを実装し、3Dモデリングの一部も担当しました。</p>
+            </div>
+          </article>
+          <article class="experience-row">
+            <span class="experience-type">個人制作<br>制作期間 1か月</span>
+            <div>
+              <h4>Mashily</h4>
+              <p>壁を走り抜けるウォールランゲームを個人で制作。プレイヤーキャラクターの3Dモデルも自作しました。</p>
+              <div class="student-gallery">
+                <figure>
+                  <a href="./assets/mashily.png"><img src="./assets/mashily.png" width="790" height="440" loading="lazy" alt="Mashilyの壁を走るキャラクターを拡大"></a>
+                  <figcaption>壁を走るキャラクター</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="experience-row">
+            <span class="experience-type">チーム制作<br>制作期間 4か月</span>
+            <div>
+              <h4>Sphere Arena</h4>
+              <p>機体の操作、機体内部に映像を投影するカメラ、ミニマップを実装。機体の外装と内装の3Dモデリングも担当しました。</p>
+              <div class="student-gallery">
+                <figure>
+                  <a href="./assets/sphere-arena.png"><img src="./assets/sphere-arena.png" width="300" height="225" loading="lazy" alt="Sphere Arenaのバナーを拡大"></a>
+                  <figcaption>バナー</figcaption>
+                </figure>
+                <figure>
+                  <a href="./assets/sphere-exterior.png"><img src="./assets/sphere-exterior.png" width="1008" height="746" loading="lazy" alt="Sphere Arenaの機体の外装モデルを拡大"></a>
+                  <figcaption>機体の外装モデル</figcaption>
+                </figure>
+                <figure>
+                  <a href="./assets/sphere-interior.png"><img src="./assets/sphere-interior.png" width="1480" height="928" loading="lazy" alt="Sphere Arenaの機体の内装モデルを拡大"></a>
+                  <figcaption>機体の内装モデル</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section class="section" id="skills" aria-labelledby="skills-title">
@@ -76,15 +180,15 @@
           <div>
             <dt>言語</dt>
             <dd>
-              <div>よく使うもの：C# / C++</div>
-              <div>経験があるもの：Go / Rust / Java / JavaScript</div>
+              <div>日常的に使用：C# / C++</div>
+              <div>使用経験あり：Go / Rust / Java / JavaScript</div>
             </dd>
           </div>
           <div>
             <dt>開発環境</dt>
             <dd>
-              <div>よく使うもの：Unity / Visual Studio</div>
-              <div>経験があるもの：UE</div>
+              <div>日常的に使用：Unity / Visual Studio</div>
+              <div>使用経験あり：UE</div>
             </dd>
           </div>
         </dl>
